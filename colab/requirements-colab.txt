@@ -3,3 +3,7 @@ whisperx==3.8.6
 numpy==2.2.6
 pyannote-audio==4.0.7
 huggingface-hub==0.36.2
+# Compatibilité du moteur Faster-Whisper et du décodage audio.
+faster-whisper==1.2.1
+ctranslate2==4.6.2
+av==18.1.0
