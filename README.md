@@ -1,80 +1,75 @@
-# Transcription d'entretiens audio
+# Transcription audio — outils pour l'enseignement et la recherche
 
-Ce dépôt regroupe deux façons de produire une première transcription automatique
-d'un entretien audio :
-
-- `colab/` : utilisation dans Google Colab, avec GPU et stockage dans Google
-  Drive ;
-- `local/` : utilisation locale sur ordinateur, avec une interface graphique
-  Streamlit et une ligne de commande.
-
-Dans les deux cas, la transcription automatique doit être relue et corrigée à
-partir de l'audio. Les étiquettes de locuteurs produites par la diarisation
-doivent aussi être vérifiées.
+Transcrire automatiquement des enregistrements oraux, du fichier isolé au corpus
+de recherche, avec des modèles Whisper. Les transcriptions automatiques sont des
+documents de travail : les vérifier et les corriger en réécoutant l'audio.
 
 ## Choisir une méthode
 
-| Situation | Méthode conseillée |
-| --- | --- |
-| Ordinateur peu puissant ou installation locale difficile | Google Colab |
-| Étudiantes et étudiants sous Windows ou macOS | Local avec Streamlit, procédure Conda |
-| Données à garder sur l'ordinateur personnel | Local avec Streamlit |
-| Utilisateur à l'aise avec le terminal | Local en ligne de commande |
+| Besoin | Solution |
+|---|---|
+| Transcrire un fichier rapidement, sans distinguer les locuteurs | [Colab simple](colab/transcription_simple.ipynb) |
+| Transcrire un corpus, choisir le modèle et éventuellement la diarisation | [Colab par lots](colab/transcription_lots.ipynb) |
+| Travailler sans transmettre les fichiers à un service distant | [Local : Windows, macOS, Linux](local/README.md) |
+| Lancer le traitement sur une machine de recherche ou une station GPU | [Mode par lots et HPC](hpc/README.md) |
 
-## Utilisation locale avec Streamlit
+## 1. Google Colab
 
-La procédure détaillée pour **Windows**, **macOS** et **Linux** est dans
-[`local/README.md`](local/README.md).
+Les deux notebooks ci-dessous sont une **version de prévisualisation** sur la
+branche `refonte-transcription-v2`. Le moteur de traitement et ses exports sont
+testés hors ligne avec un moteur simulé ; un essai d'inférence réel sur GPU
+Colab reste à faire avant validation.
 
-Point important : l'installation locale est conseillée avec un environnement
-séparé en **Python 3.12**. Python 3.13 ou 3.14 peut provoquer des erreurs avec
-WhisperX, PyTorch ou pyannote.
+- [Ouvrir la transcription simple dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_simple.ipynb)
+  : Faster-Whisper, sans compte Hugging Face ni diarisation, modèle `small` initial.
+- [Ouvrir la transcription par lots dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_lots.ipynb)
+  : modèle `large-v3` initial, choix du modèle, diarisation facultative,
+  reprise sur résultats vérifiés et export ZIP.
+- [Ancien notebook AutoTranscript](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/autotranscript_colab.ipynb)
+  : conservé pour maintenir la compatibilité des liens antérieurs.
 
-Le principe général est :
+[Mode d'emploi Colab](colab/README.md).
 
-1. télécharger le dépôt ;
-2. ouvrir Miniforge Prompt, Anaconda Prompt ou Terminal ;
-3. créer un environnement Conda `transcription` en Python 3.12 ;
-4. installer `ffmpeg` dans cet environnement ;
-5. installer Streamlit ;
-6. installer le moteur de transcription adapté au système ;
-7. lancer `python -m streamlit run streamlit_app.py`.
+## 2. Transcription locale
 
-Pour distinguer les locuteurs, il faut aussi un token Hugging Face. Sans
-diarisation, aucun token n'est nécessaire.
+L'outil **Streamlit** existant est conservé. La procédure détaillée pour
+les systèmes Windows, macOS et Linux est dans [local/README.md](local/README.md).
 
-## Utilisation dans Google Colab
+Pour un corpus volumineux, le [moteur par lots](batch/README.md) peut aussi
+être exécuté sur la machine locale, avec ou sans GPU.
 
-Le notebook se trouve dans [`colab/autotranscript_colab.ipynb`](colab/autotranscript_colab.ipynb).
+## 3. Serveur de calcul GPU
 
-Il peut être ouvert directement avec :
+La même chaîne de transcription et les mêmes formats de sortie peuvent
+servir sur un serveur institutionnel (exemple : NOVA, Université Paris Cité).
+Voir les [instructions HPC](hpc/README.md). L'accès, les modules CUDA et les droits
+de traitement doivent être confirmés avec les administrateurs.
 
-[Ouvrir AutoTranscript dans Google Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/autotranscript_colab.ipynb)
+## Données de recherche et confidentialité
 
-La procédure détaillée est dans [`colab/README.md`](colab/README.md).
+**Ne jamais déposer les enregistrements, les transcriptions, les noms de
+participant·es, les jetons ou les données de recherche dans GitHub.** Ce dépôt
+public contient uniquement le code et la documentation.
 
-## Données personnelles
+Une voix peut rester identifiante sans nom apparent. Utiliser Colab, même en
+stockage temporaire, signifie transférer et traiter l'audio sur des serveurs
+Google. Le recours à Colab, à Drive ou à une autre infrastructure distante doit
+être autorisé par le protocole de recherche et le cadre de traitement des
+données. Le stockage sur Drive n'est pas activé par défaut dans les nouveaux
+notebooks. Pour les données qui doivent rester locales, utiliser le mode local,
+ou une infrastructure institutionnelle autorisée.
 
-Les fichiers audio et les transcriptions peuvent contenir des données
-personnelles. Ne pas déposer dans GitHub :
-
-- les fichiers audio ;
-- les sorties de transcription ;
-- les tokens Hugging Face ;
-- les fichiers `.env`.
-
-Les dossiers `audio/` et `outputs/` sont ignorés par Git.
+La diarisation indique des changements probables de locuteurs, pas des
+identités fiables. Les chevauchements de parole, les voix faibles, le bruit et
+le vocabulaire disciplinaire peuvent modifier la qualité des transcriptions.
+Conserver le signal original, les sorties brutes et les traces des paramètres ;
+ne pas confondre absence de texte reconnu et absence de parole.
 
 ## Licence et crédits
 
-Ce dépôt est distribué sous licence MIT. Voir [`LICENSE`](LICENSE).
+Code et documentation sous licence MIT (voir [LICENSE](LICENSE)). Les modèles,
+bibliothèques et services employés gardent leurs propres licences et conditions.
 
-Cette licence concerne les fichiers de ce dépôt. Les bibliothèques, services et
-modèles utilisés, notamment WhisperX, pyannote.audio, PyTorch, Streamlit,
-Hugging Face et Google Colab, conservent leurs licences et conditions
-d'utilisation propres.
-
-Conception et adaptation pédagogique : Cécile de Hosson.
-
+Conception et adaptation pédagogique : **Cécile de Hosson**.
 Aide à la structuration technique, à la rédaction des modes d'emploi et au
-débogage initial : ChatGPT (OpenAI).
+débogage : ChatGPT (OpenAI).
