@@ -96,12 +96,9 @@ ce fichier depuis le début.
 
 Sur GPU, diminuer la taille des batches si nécessaire. Commencer par un
 échantillon représentatif pour estimer le temps et la qualité. Le VAD
-peut omettre des paroles faibles ; le mode sans VAD peut aussi produire des
-omissions, répétitions ou substitutions. Le pipeline par segments batchés
-(VAD actif + batch > 1) diffère du pipeline standard, utilisé sans VAD ou
-avec batch = 1. Pour isoler l'effet du VAD, comparer les deux réglages
-avec `--batch-size 1` et un même modèle.
- La qualité de reconnaissance des termes scientifiques, des nombres et
+(détection d'activité vocale) est activé par défaut ; il peut omettre des
+paroles faibles. Sans VAD, le moteur utilise le mode standard, sans traitement
+par batches. La qualité de reconnaissance des termes scientifiques, des nombres et
 des voix doit être contrôlée à l'écoute. Les scores éventuels du moteur ne
 sont pas des estimations validées du taux d'erreur.
 
@@ -113,19 +110,3 @@ python -m unittest discover -s tests -v
 
 Ils contrôlent les exports et la reprise, pas l'exactitude de la
 reconnaissance vocale ou la compatibilité de l'environnement GPU.
-
-## Comparer deux transcriptions
-
-Le script `compare_runs.py` produit un rapport textuel privé des différences
-entre deux sorties du même fichier audio, sans données d'entraînement ni
-service distant. Il vérifie que les empreintes des fichiers source sont
-identiques, aligne les tokens normalisés et indique les intervalles non
-couverts par les segments. L'alignement n'établit pas quelle version est vraie.
-
-```bash
-python batch/compare_runs.py /chemin/run_A/fichier.wav/segments.json /chemin/run_B/fichier.wav/segments.json --output /chemin/prive/comparaison.txt
-```
-
-Ne jamais déposer ce rapport, les transcriptions ni les enregistrements dans
-GitHub. Les différences doivent être vérifiées à l'écoute. La similarité
-textuelle n'est pas un taux d'erreur ni une mesure de la fidélité acoustique.

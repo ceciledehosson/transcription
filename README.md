@@ -18,8 +18,8 @@ documents de travail : les vérifier et les corriger en réécoutant l'audio.
 Les deux notebooks ci-dessous sont une **version de prévisualisation** sur la
 branche `refonte-transcription-v2`. Le moteur de traitement et ses exports sont
 testés hors ligne avec un moteur simulé. Le mode corpus sans diarisation a aussi
-été exécuté avec succès sur GPU Colab, après correction de la dépendance PyAV,
-avec et sans VAD. Les autres configurations, notamment la diarisation et NOVA,
+été exécuté avec succès sur GPU Colab, après correction de la dépendance PyAV.
+Les autres configurations, notamment la diarisation et NOVA,
 restent à valider.
 
 - [Ouvrir la transcription simple dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_simple.ipynb)
@@ -30,8 +30,7 @@ restent à valider.
 - [Ancien notebook AutoTranscript](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/autotranscript_colab.ipynb)
   : conservé pour maintenir la compatibilité des liens antérieurs.
 
-[Mode d'emploi Colab](colab/README.md). Pour une comparaison reproductible des
-sorties de deux traitements, utiliser le [script d'audit textuel](batch/README.md#comparer-deux-transcriptions).
+[Mode d'emploi Colab](colab/README.md).
 
 ## 2. Transcription locale
 

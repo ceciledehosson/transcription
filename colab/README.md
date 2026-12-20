@@ -11,8 +11,7 @@
 
 Les nouveaux notebooks sont en **prévisualisation** : les mécanismes de sortie
 et de reprise et la syntaxe des cellules ont été testés hors ligne. Le mode
-avancé sans diarisation a été exécuté sur GPU Colab avec et sans VAD, après
-correction de PyAV. La diarisation reste à valider sur cette version.
+avancé sans diarisation a été exécuté sur GPU Colab, après correction de PyAV. La diarisation reste à valider sur cette version.
 
 ## Avant de commencer
 
@@ -59,7 +58,3 @@ Ne pas publier le notebook exécuté s'il affiche les données ou des noms de
 fichiers sensibles.
 
 Pour les détails des sorties et des paramètres : [documentation du moteur par lots](../batch/README.md).
-
-## Choisir le VAD et comparer les sorties
-
-Le VAD reste activé par défaut avec `BATCH=4` pour obtenir une première transcription rapide. Il n'est pas toujours préférable pour les voix faibles ; le mode sans VAD n'est pas systématiquement plus fidèle non plus. Les réglages activent deux pipelines différents (batché et standard). Pour comparer l'effet du VAD seul, effectuer un petit essai avec `BATCH=1`, VAD activé puis désactivé. Les sorties ne sont pas écrasées si les réglages changent. Pour les différences textuelles, voir le [script d'audit](../batch/README.md#comparer-deux-transcriptions). Vérifier toute divergence importante à l'écoute.
