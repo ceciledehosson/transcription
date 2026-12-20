@@ -1,3 +1,5 @@
 # GPU : CUDA 12 + cuDNN 9, fournis par l'environnement compatible.
 faster-whisper==1.2.1
 ctranslate2==4.6.2
+# PyAV 19 a supprimé metadata_errors, encore utilisé par Faster-Whisper 1.2.1.
+av==18.1.0
