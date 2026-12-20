@@ -9,24 +9,23 @@ documents de travail : les vérifier et les corriger en réécoutant l'audio.
 | Besoin | Solution |
 |---|---|
 | Transcrire un fichier rapidement, sans distinguer les locuteurs | [Colab simple](colab/transcription_simple.ipynb) |
-| Transcrire un corpus, choisir le modèle et éventuellement la diarisation | [Colab par lots](colab/transcription_lots.ipynb) |
+| Transcrire un corpus, reprendre un traitement et exporter les résultats | [Colab par lots](colab/transcription_lots.ipynb) |
 | Travailler sans transmettre les fichiers à un service distant | [Local : Windows, macOS, Linux](local/README.md) |
 | Lancer le traitement sur une machine de recherche ou une station GPU | [Mode par lots et HPC](hpc/README.md) |
 
 ## 1. Google Colab
 
-Les deux notebooks ci-dessous sont une **version de prévisualisation** sur la
-branche `refonte-transcription-v2`. Le moteur de traitement et ses exports sont
-testés hors ligne avec un moteur simulé. Le mode corpus sans diarisation a aussi
-été exécuté avec succès sur GPU Colab, après correction de la dépendance PyAV.
-Les autres configurations, notamment la diarisation et NOVA,
-restent à valider.
+**Pour commencer, utiliser la transcription sans diarisation** : aucun compte
+Hugging Face n'est nécessaire et le VAD est activé par défaut. Le mode corpus
+sans diarisation a été testé sur GPU Colab. Le notebook simple s'appuie sur le
+même moteur ; son parcours complet reste à tester. La diarisation et la procédure
+NOVA restent expérimentales.
 
-- [Ouvrir la transcription simple dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_simple.ipynb)
+- [Ouvrir la transcription simple dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/transcription_simple.ipynb)
   : Faster-Whisper, sans compte Hugging Face ni diarisation, modèle `small` initial.
-- [Ouvrir la transcription par lots dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_lots.ipynb)
-  : modèle `large-v3` initial, choix du modèle, diarisation facultative,
-  reprise sur résultats vérifiés et export ZIP.
+- [Ouvrir la transcription par lots dans Colab](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/transcription_lots.ipynb)
+  : modèle `large-v3` initial, choix du modèle, reprise sur résultats vérifiés
+  et export ZIP. Diarisation facultative, expérimentale et désactivée par défaut.
 - [Ancien notebook AutoTranscript](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/autotranscript_colab.ipynb)
   : conservé pour maintenir la compatibilité des liens antérieurs.
 

@@ -2,16 +2,17 @@
 
 ## Quelle version ?
 
-- [Transcription simple](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_simple.ipynb)
+- [Transcription simple](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/transcription_simple.ipynb)
   (Faster-Whisper, sans compte Hugging Face ni diarisation).
-- [Transcription avancée par lots](https://colab.research.google.com/github/ceciledehosson/transcription/blob/refonte-transcription-v2/colab/transcription_lots.ipynb)
-  (corpus, modèle au choix, diarisation facultative, reprise et exports).
+- [Transcription avancée par lots](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/transcription_lots.ipynb)
+  (corpus, modèle au choix, reprise et exports ; diarisation expérimentale).
 - [Ancienne version AutoTranscript](https://colab.research.google.com/github/ceciledehosson/transcription/blob/main/colab/autotranscript_colab.ipynb)
   : toujours disponible, avec son [mode d'emploi historique](README_ancienne_version.md).
 
-Les nouveaux notebooks sont en **prévisualisation** : les mécanismes de sortie
-et de reprise et la syntaxe des cellules ont été testés hors ligne. Le mode
-avancé sans diarisation a été exécuté sur GPU Colab, après correction de PyAV. La diarisation reste à valider sur cette version.
+La transcription par lots sans diarisation a été testée sur GPU Colab. Les
+exports, la reprise et la syntaxe des deux notebooks ont été testés hors ligne.
+Le notebook simple reste à tester de bout en bout. Le VAD est activé par défaut.
+Aucun compte Hugging Face n'est nécessaire tant que la diarisation est désactivée.
 
 ## Avant de commencer
 
@@ -45,9 +46,10 @@ Pour relancer un lot commencé, réutiliser les mêmes chemins relatifs,
 paramètres et versions, et remettre le ZIP antérieur dans le dossier des
 sorties si l'environnement a été réinitialisé.
 
-## Diarisation
+## Diarisation (option expérimentale)
 
-Dans le notebook avancé, activer DIARISATION seulement si nécessaire.
+Cette option n'a pas encore été validée sur GPU Colab dans cette version.
+Dans le notebook avancé, laisser DIARISATION décochée pour une transcription seule.
 Le modèle pyannote community-1 nécessite un compte Hugging Face, un accord
 aux conditions d'accès du modèle et un token de lecture enregistré dans
 les Secrets Colab sous `HF_TOKEN`. Ne pas saisir le token en clair dans

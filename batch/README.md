@@ -39,7 +39,8 @@ python batch/transcribe_batch.py /chemin/audio --output-dir /chemin/outputs --de
 python batch/transcribe_batch.py /chemin/audio --output-dir /chemin/outputs --model large-v3 --no-vad
 ```
 
-Avec diarisation, il faut accepter les conditions d'accès du modèle
+La diarisation est une option expérimentale dans cette version, non validée
+sur GPU. Pour l'utiliser, il faut accepter les conditions d'accès du modèle
 [pyannote community-1](https://huggingface.co/pyannote/speaker-diarization-community-1)
 et disposer d'un jeton Hugging Face de lecture dans la variable d'environnement
 `HF_TOKEN`. Ne pas placer le jeton dans le code ou les commandes conservées
