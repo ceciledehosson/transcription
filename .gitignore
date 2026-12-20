@@ -42,3 +42,7 @@ local/.streamlit/secrets.toml
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+
+# Rapports de comparaison privés
+comparaison*.txt
+Comparaison*.txt
